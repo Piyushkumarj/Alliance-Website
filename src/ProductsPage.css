@@ -35,8 +35,11 @@
 .catalogue-card__copy h2 { margin: 0 0 7px; color: var(--navy); font-size: 16px; font-weight: 710; letter-spacing: -.025em; }
 .catalogue-card__title { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .catalogue-card__copy p { min-height: 34px; margin: 0; color: #75808a; font-size: 10px; line-height: 1.65; }
-.catalogue-card__enquire { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 14px; color: var(--red); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: gap .2s ease; }
+.catalogue-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: auto; padding-top: 14px; }
+.catalogue-card__enquire { display: inline-flex; align-items: center; gap: 7px; color: var(--red); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; transition: gap .2s ease; }
 .catalogue-card__enquire:hover { gap: 11px; }
+.catalogue-card__call, .product-dialog__call { display: inline-flex; align-items: center; gap: 6px; color: var(--navy); font-size: 10px; font-weight: 740; }
+.catalogue-card__call:hover, .product-dialog__call:hover { color: var(--red); }
 .product-dialog-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 24px; background: rgb(8 17 29 / 72%); backdrop-filter: blur(4px); animation: product-dialog-fade .18s ease-out; }
 .product-dialog { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); width: min(900px, 100%); max-height: min(650px, calc(100dvh - 48px)); overflow: auto; background: #fff; box-shadow: 0 25px 90px rgb(0 0 0 / 30%); animation: product-dialog-rise .22s ease-out; }
 .product-dialog__close { position: absolute; z-index: 2; top: 13px; right: 13px; display: grid; width: 38px; height: 38px; place-items: center; border: 0; border-radius: 50%; color: var(--navy); background: #fff; box-shadow: 0 3px 14px rgb(16 29 50 / 16%); cursor: pointer; }
@@ -51,7 +54,8 @@
 .product-dialog__content h2 { margin: 15px 0 13px; color: var(--navy); font-size: clamp(27px, 3.4vw, 40px); font-weight: 750; letter-spacing: -.055em; line-height: 1.08; }
 .product-dialog__content > p { margin: 0; color: #65717e; font-size: 13px; line-height: 1.75; }
 .product-dialog__content .product-dialog__note { margin-top: 15px; padding-top: 14px; border-top: 1px solid #e8ebee; color: #858e98; font-size: 10px; }
-.product-dialog__enquire { display: inline-flex; width: fit-content; gap: 9px; margin-top: 24px; padding-inline: 17px; }
+.product-dialog__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; }
+.product-dialog__enquire { display: inline-flex; width: fit-content; gap: 9px; padding-inline: 17px; }
 @keyframes product-dialog-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes product-dialog-rise { from { opacity: .7; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .products-page-cta { position: relative; overflow: hidden; color: #fff; background: var(--navy); }
@@ -59,7 +63,10 @@
 .products-page-cta__inner { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-block: 68px; }
 .products-page-cta h2 { margin: 18px 0 0; color: #fff; font-size: clamp(38px, 4.7vw, 58px); font-weight: 740; letter-spacing: -.06em; line-height: 1; }
 .products-page-cta h2 em { color: #f24a53; font-style: normal; }
+.products-page-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
 .products-page-cta__inner .button { min-height: 46px; padding-inline: 17px; }
+.products-page-cta__call { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 12px; font-weight: 740; }
+.products-page-cta__call:hover { color: #f24a53; }
 
 @media (max-width: 1040px) {
   .products-page-hero__inner { gap: 42px; }
@@ -103,7 +110,7 @@
   .product-dialog__content { padding: 25px 24px 28px; }
   .product-dialog__content h2 { margin-block: 12px 10px; font-size: 30px; }
   .product-dialog__content > p { font-size: 12px; }
-  .product-dialog__enquire { margin-top: 18px; }
+  .product-dialog__actions { gap: 13px; margin-top: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
