@@ -12,6 +12,7 @@ import {
   Factory,
   Menu,
   MapPin,
+  Phone,
   Settings2,
   ShieldCheck,
   ThermometerSun,
@@ -28,6 +29,8 @@ const socialLinks = {
 }
 
 const businessAddress = 'No. 7, KH. No. 143, Ground Floor, House No. 395 Street, Kanjhawala Industrial Area, Delhi, 110081'
+const businessPhone = '+91 99968 71086'
+const businessCallUrl = 'tel:+919996871086'
 const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessAddress)}`
 const googleMapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(businessAddress)}&output=embed`
 const whatsappQuoteUrl = `https://wa.me/919996871086?text=${encodeURIComponent('Hi Alliance Roofing Solutions, I would like to get a quote. Please contact me.')}`
@@ -672,6 +675,7 @@ function Contact() {
           <span className="eyebrow eyebrow--light"><i aria-hidden="true" />Let’s talk</span>
           <h2>Looking for better<br /><em>ventilation solutions?</em></h2>
           <p>Connect with Alliance Roofing Solutions to discuss your roofing and ventilation requirements.</p>
+          <a className="contact-call" href={businessCallUrl}><Phone size={17} /><span><b>Call us</b>{businessPhone}</span></a>
           <div className="contact-social">
             <span>Follow Alliance</span>
             <SocialLink network="facebook" label="Facebook" />
@@ -701,6 +705,7 @@ export function Footer() {
         <div className="footer-brand">
           <BrandLogo footer />
           <p>Practical roofing and natural ventilation solutions for industrial and commercial spaces.</p>
+          <a className="footer-address footer-phone" href={businessCallUrl}><Phone size={16} /><span><b>Call us</b>{businessPhone}</span></a>
           <a className="footer-address" href={googleMapsUrl} target="_blank" rel="noopener noreferrer"><MapPin size={16} /><span><b>Visit us</b>{businessAddress}</span></a>
           <div className="footer-socials"><SocialLink network="facebook" label="Facebook" /><SocialLink network="instagram" label="Instagram" /></div>
         </div>

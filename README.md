@@ -11,7 +11,7 @@ npm run dev
 
 Create a production bundle with `npm run build`, then preview it with `npm run preview`.
 
-The About page is available at `/about.html` and the Products page at `/products.html` while the development server is running. The Products page contains nine editable catalogue placeholders alongside the verified Turbo Ventilator listing.
+The About page is available at `/about.html` and the Products page at `/products.html` while the development server is running. The Products page contains ten editable catalogue listings. Add two product-specific photos for each listing in `public/assets/products/`, numbered sequentially: `1.jpg` and `2.jpg` for product 1, `3.jpg` and `4.jpg` for product 2, continuing through `19.jpg` and `20.jpg` for product 10.
 
 ## Before launch
 

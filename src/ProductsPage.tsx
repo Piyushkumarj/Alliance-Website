@@ -1,25 +1,34 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, Wind, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MessageCircle, Phone, Wind, X } from 'lucide-react'
 import { Footer, Header, MobileQuoteBar } from './App'
 
-const productImages = [
-  { src: '/assets/turbo-ventilator-common-01.jpg', alt: 'Turbo ventilator on its product box, front view' },
-  { src: '/assets/turbo-ventilator-common-02.jpg', alt: 'Turbo ventilator on its product box, top view' },
-]
+const phoneNumber = '+91 99968 71086'
+const callLink = 'tel:+919996871086'
 
 const products = [
-  '22" Non Magnetic',
-  '24" Non Magnetic',
-  '24" Magnetic',
-  '22" Magnetic',
-  '24" Stainless steel Magnetic',
-  '21" Magnetic Stainless steel',
-  '21" Non Magnetic',
-  '21" Aluminium',
-  '24" Aluminium',
+  '22" Non Magnetic PPSS',
+  '22" Magnetic PPSS',
+  '24" Non Magnetic PPSS',
+  '24" Magnetic SS',
+  '24" Magnetic PPSS',
+  '21" Magnetic Stainless steel ',
+  '21" Non Magnetic Stainless steel',
+  '24" Aluminium SS',
+  '21" Aluminium SS',
+  'AC Nali Base Plate',
+  '7 Nali Base Plate',
+  'TaTa Blue Base Plate',
+  'GI Base Plate',
+  'Plane Base Plate',
+  '6 Nali Base Plate',
+  'Luber',
 ].map((title, index) => ({
   number: String(index + 1).padStart(2, '0'),
   title,
+  images: [index * 2 + 1, index * 2 + 2].map((imageNumber) => ({
+    src: `/assets/products/${imageNumber}.jpg`,
+    alt: `${title} — photo ${imageNumber}`,
+  })),
   description: 'A turbo ventilator variant for industrial and commercial roof ventilation. Confirm material, fit, and current specifications with Alliance for your site.',
 }))
 
@@ -70,7 +79,7 @@ function ProductCard({
         aria-label={`View description for ${title}`}
       >
         <span className="product-image-slider" aria-hidden="true">
-          {productImages.map((image, index) => (
+          {product.images.map((image, index) => (
             <img
               key={image.src}
               className={index === imageIndex ? 'is-active' : ''}
@@ -88,9 +97,14 @@ function ProductCard({
           <h2><button type="button" className="catalogue-card__title" onClick={() => onSelect(product)}>{title}</button></h2>
           <p>Turbo ventilator · Ask us for variant details.</p>
         </div>
-        <a className="catalogue-card__enquire" href={whatsappLinkFor(title)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${title} on WhatsApp`}>
-          Enquire on WhatsApp <MessageCircle size={15} />
-        </a>
+        <div className="catalogue-card__actions">
+          <a className="catalogue-card__enquire" href={whatsappLinkFor(title)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${title} on WhatsApp`}>
+            WhatsApp <MessageCircle size={15} />
+          </a>
+          <a className="catalogue-card__call" href={callLink} aria-label={`Call Alliance Roofing Solutions at ${phoneNumber}`}>
+            <Phone size={14} /> {phoneNumber}
+          </a>
+        </div>
       </div>
     </article>
   )
@@ -108,18 +122,18 @@ function ProductDialog({
   onChangeImage: (index: number) => void
 }) {
   const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const keyboardStateRef = useRef({ imageIndex, onClose, onChangeImage })
-  keyboardStateRef.current = { imageIndex, onClose, onChangeImage }
+  const keyboardStateRef = useRef({ imageIndex, imageCount: product.images.length, onClose, onChangeImage })
+  keyboardStateRef.current = { imageIndex, imageCount: product.images.length, onClose, onChangeImage }
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     closeButtonRef.current?.focus()
     const handleKeyDown = (event: KeyboardEvent) => {
-      const { imageIndex: currentIndex, onClose: close, onChangeImage: changeImage } = keyboardStateRef.current
+      const { imageIndex: currentIndex, imageCount, onClose: close, onChangeImage: changeImage } = keyboardStateRef.current
       if (event.key === 'Escape') close()
-      if (event.key === 'ArrowLeft') changeImage((currentIndex + productImages.length - 1) % productImages.length)
-      if (event.key === 'ArrowRight') changeImage((currentIndex + 1) % productImages.length)
+      if (event.key === 'ArrowLeft') changeImage((currentIndex + imageCount - 1) % imageCount)
+      if (event.key === 'ArrowRight') changeImage((currentIndex + 1) % imageCount)
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => {
@@ -128,25 +142,28 @@ function ProductDialog({
     }
   }, [])
 
-  const currentImage = productImages[imageIndex]
+  const currentImage = product.images[imageIndex]
   return (
     <div className="product-dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
       <section className="product-dialog" role="dialog" aria-modal="true" aria-labelledby="product-dialog-title">
         <button ref={closeButtonRef} className="product-dialog__close" type="button" onClick={onClose} aria-label="Close product details"><X size={20} /></button>
         <div className="product-dialog__image-wrap">
           <img src={currentImage.src} alt={currentImage.alt} />
-          <button className="product-dialog__arrow product-dialog__arrow--prev" type="button" onClick={() => onChangeImage((imageIndex + productImages.length - 1) % productImages.length)} aria-label="Previous product photo"><ChevronLeft size={21} /></button>
-          <button className="product-dialog__arrow product-dialog__arrow--next" type="button" onClick={() => onChangeImage((imageIndex + 1) % productImages.length)} aria-label="Next product photo"><ChevronRight size={21} /></button>
-          <span className="product-dialog__image-count">0{imageIndex + 1} / 0{productImages.length}</span>
+          <button className="product-dialog__arrow product-dialog__arrow--prev" type="button" onClick={() => onChangeImage((imageIndex + product.images.length - 1) % product.images.length)} aria-label="Previous product photo"><ChevronLeft size={21} /></button>
+          <button className="product-dialog__arrow product-dialog__arrow--next" type="button" onClick={() => onChangeImage((imageIndex + 1) % product.images.length)} aria-label="Next product photo"><ChevronRight size={21} /></button>
+          <span className="product-dialog__image-count">0{imageIndex + 1} / 0{product.images.length}</span>
         </div>
         <div className="product-dialog__content">
           <span className="eyebrow"><i aria-hidden="true" />Product {product.number}</span>
           <h2 id="product-dialog-title">{product.title}</h2>
           <p>{product.description}</p>
-          <p className="product-dialog__note">Both photos show the shared turbo ventilator product range. Contact us to confirm the selected variant’s material and specifications.</p>
-          <a className="button product-dialog__enquire" href={whatsappLinkFor(product.title)} target="_blank" rel="noopener noreferrer">
-            Enquire on WhatsApp <MessageCircle size={17} />
-          </a>
+          <p className="product-dialog__note">Contact us to confirm the selected variant’s material and specifications.</p>
+          <div className="product-dialog__actions">
+            <a className="button product-dialog__enquire" href={whatsappLinkFor(product.title)} target="_blank" rel="noopener noreferrer">
+              Enquire on WhatsApp <MessageCircle size={17} />
+            </a>
+            <a className="product-dialog__call" href={callLink}><Phone size={16} /> Call {phoneNumber}</a>
+          </div>
         </div>
       </section>
     </div>
@@ -169,7 +186,7 @@ function ProductsCatalogue({
             <h2>Find the right fit.</h2>
             <p>Choose a product to see its description and ask us for details about the variant that suits your building.</p>
           </div>
-          <span className="catalogue-count"><b>09</b><i /> PRODUCTS</span>
+          <span className="catalogue-count"><b>{String(products.length).padStart(2, '0')}</b><i /> PRODUCTS</span>
         </div>
         <div className="catalogue-grid">
           {products.map((product) => <ProductCard key={product.number} product={product} imageIndex={imageIndex} onSelect={onSelect} />)}
@@ -184,7 +201,10 @@ function ProductsCTA() {
     <section className="products-page-cta">
       <div className="page-container products-page-cta__inner mx-auto">
         <div><span className="eyebrow eyebrow--light"><i aria-hidden="true" />Have a requirement?</span><h2>Let’s talk about<br /><em>your building.</em></h2></div>
-        <a className="button button--light" href={whatsappLinkFor('a roofing solution')} target="_blank" rel="noopener noreferrer">Send an enquiry <ArrowRight size={17} /></a>
+        <div className="products-page-cta__actions">
+          <a className="button button--light" href={whatsappLinkFor('a roofing solution')} target="_blank" rel="noopener noreferrer">Send an enquiry <ArrowRight size={17} /></a>
+          <a className="products-page-cta__call" href={callLink}><Phone size={16} /> Call {phoneNumber}</a>
+        </div>
       </div>
     </section>
   )
@@ -198,7 +218,7 @@ function ProductsPage() {
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reducedMotion || selectedProduct) return
-    const timer = window.setInterval(() => setImageIndex((current) => (current + 1) % productImages.length), 1400)
+    const timer = window.setInterval(() => setImageIndex((current) => (current + 1) % 2), 1400)
     return () => window.clearInterval(timer)
   }, [selectedProduct])
 
